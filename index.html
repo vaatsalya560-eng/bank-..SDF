@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureBank</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>🏦 SecureBank</h1><button class="alt" id="out" hidden onclick="logout()">Log out</button></header>
+<main>
+
+<section id="v-auth" class="card">
+ <div class="tabs"><button onclick="tab('login')">Login</button><button class="alt" onclick="tab('reg')">Open account</button><button class="alt" onclick="tab('forgot')">Forgot password</button></div>
+ <div id="t-login">
+  <label>Email</label><input id="l-email" type="email">
+  <label>Password</label><input id="l-pw" type="password">
+  <button onclick="login()">Continue</button>
+  <p style="font-size:13px;color:var(--mut)">Demo staff login: staff@bank.com / Staff@123. Max 7 failed attempts, then a temporary lock.</p>
+ </div>
+ <div id="t-reg" hidden>
+  <div class="grid"><div><label>Full name</label><input id="r-name"></div><div><label>ID number (KYC)</label><input id="r-id" placeholder="min 6 letters/digits"></div>
+  <div><label>Email (one only)</label><input id="r-email" type="email"></div><div><label>Phone (one only)</label><input id="r-phone"></div>
+  <div><label>Link ID document</label><input id="r-doc" type="file"></div><div><label>Password</label><input id="r-pw" type="password" placeholder="min 8 chars"></div></div>
+  <button onclick="register()">Create digital account</button>
+ </div>
+ <div id="t-forgot" hidden>
+  <label>Registered email</label><input id="f-email" type="email">
+  <label>Registered phone</label><input id="f-phone">
+  <button onclick="forgot()">Send OTP</button>
+ </div>
+</section>
+
+<section id="v-dash" hidden>
+ <div class="grid">
+  <div class="card"><h2>Welcome, <span id="d-name"></span></h2><div class="bal" id="d-bal"></div><span id="d-kyc" class="badge"></span>
+   <p style="font-size:13px;color:var(--mut)" id="d-info"></p></div>
+  <div class="card"><h2>Alerts</h2><ul id="d-alerts"></ul></div>
+ </div>
+ <div class="grid">
+  <div class="card"><h2>Deposit / Withdraw</h2><label>Amount</label><input id="m-amt" type="number" min="1">
+   <button onclick="move('dep')">Deposit</button> <button class="alt" onclick="move('wd')">Withdraw</button></div>
+  <div class="card"><h2>Pay a bill</h2><label>Biller</label>
+   <select id="b-bill"><option>Electricity</option><option>Water</option><option>Internet</option><option>Mobile</option></select>
+   <label>Amount</label><input id="b-amt" type="number" min="1"><button onclick="bill()">Pay (OTP required)</button></div>
+ </div>
+ <div class="card"><h2>Transaction history</h2><table><thead><tr><th>Date</th><th>Details</th><th>Amount</th><th>Balance</th></tr></thead><tbody id="d-tx"></tbody></table></div>
+ <div class="card"><h2>Close account</h2><p style="font-size:14px">Closing is permanent. Withdraw your balance first.</p><button class="danger" onclick="closeAcc()">Close my account</button></div>
+</section>
+
+<section id="v-staff" hidden>
+ <div class="card"><h2>Create account for a customer (bank employee)</h2>
+  <div class="grid"><div><label>Full name</label><input id="s-name"></div><div><label>ID number (KYC)</label><input id="s-id"></div>
+  <div><label>Email</label><input id="s-email" type="email"></div><div><label>Phone</label><input id="s-phone"></div>
+  <div><label>Temporary password</label><input id="s-pw" type="password"></div></div>
+  <button onclick="staffCreate()">Create account</button></div>
+ <div class="card"><h2>Customers</h2><table><thead><tr><th>Name</th><th>Email</th><th>KYC</th><th>Status</th></tr></thead><tbody id="s-list"></tbody></table></div>
+</section>
+</main>
+
+<div id="modal"><div class="card"><h2>Enter OTP</h2><p style="font-size:13px;color:var(--mut)">A 6-digit code was sent to your registered phone.</p>
+ <input id="otp-in" maxlength="6" inputmode="numeric"><button onclick="checkOtp()">Verify</button> <button class="alt" onclick="$('modal').style.display='none'">Cancel</button></div></div>
+<div id="toast"></div>
+
+<script src="script.js"></script></body></html>
